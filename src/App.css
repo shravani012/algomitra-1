@@ -1,0 +1,205 @@
+/* --- GLOBAL COLOR PALETTE & BASE STYLES --- */
+:root {
+  --bg-light: #F9FAFB;
+  --bg-secondary-light: #FFFFFF;
+  --text-primary-light: #111827;
+  --text-secondary-light: #4B5563;
+  --border-light: #E5E7EB; 
+  --brand-gradient: linear-gradient(100deg, #2563EB, #D97706);
+  --brand-secondary-light: #DBEAFE;
+  --success: #10B981;
+
+  --bg-dark: #111827;
+  --bg-secondary-dark: #1F2937;
+  --text-primary-dark: #F9FAFB;
+  --text-secondary-dark: #9CA3AF;
+  --border-dark: #374151;
+  --brand-secondary-dark: #374151;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-light);
+  color: var(--text-primary-light);
+  transition: background-color 0.3s, color 0.3s;
+  /* FIX 1: Prevents unwanted horizontal scrolling on the entire page */
+  overflow-x: hidden;
+}
+
+body.body-no-scroll {
+  overflow: hidden;
+}
+
+.dark body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary-dark);
+}
+
+/* --- APP LAYOUT & NAVIGATION --- */
+.app-container { 
+  min-height: 100vh; /* Allows content to push height beyond viewport */
+  position: relative; /* Context for fixed chat window */
+}
+.content-wrap { 
+  max-width: 1400px; 
+  margin: 0 auto; 
+  padding: 0 2rem; 
+  padding-bottom: 100px; /* IMPORTANT: Add space for the Chat Assistant at the bottom right */
+}
+.app-nav { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  padding: 1rem 2rem;
+  background-color: var(--bg-secondary-light);
+  border-bottom: 1px solid var(--border-light);
+  /* FIX 2: Removed negative margin to prevent horizontal overflow/scroll issues */
+  margin: 0;
+  margin-bottom: 1.5rem;
+}
+.dark .app-nav {
+  background-color: var(--bg-dark);
+  border-bottom-color: var(--border-dark);
+}
+.nav-logo { display: flex; align-items: center; font-weight: 600; font-size: 1.25rem; }
+.logo-img { width: 28px; height: 28px; margin-right: 0.75rem; }
+.theme-toggle { background: var(--bg-light); color: var(--text-secondary-light); border: 1px solid var(--border-light); border-radius: 999px; padding: 0.5rem; cursor: pointer; display: flex; align-items: center; }
+.dark .theme-toggle { background: var(--bg-secondary-dark); color: var(--text-secondary-dark); border-color: var(--border-dark); }
+
+/* --- BUTTONS --- */
+.btn { 
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.6rem 1.2rem; 
+  border-radius: 0.5rem; 
+  font-weight: 600; 
+  border: none; 
+  cursor: pointer; 
+  transition: transform 0.2s; 
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-secondary { background: var(--bg-light); color: var(--text-primary-light); border: 1px solid var(--border-light); }
+.dark .btn-secondary { background: var(--bg-secondary-dark); color: var(--text-primary-dark); border-color: var(--border-dark); }
+.btn-success { background: var(--success); color: #FFFFFF; }
+
+/* --- NEW: Code Editor Layout --- */
+.editor-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  grid-template-rows: auto 1fr; 
+  gap: 1.5rem;
+  height: auto;
+  /* Retained and verified fix for window height/border issue */
+  min-height: calc(100vh - 150px); 
+}
+
+.problem-panel {
+  grid-row: 1 / span 2; /* Span both rows */
+  background-color: var(--bg-secondary-light);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 1.5rem;
+  overflow-y: auto;
+  line-height: 1.6;
+}
+.dark .problem-panel {
+  background-color: var(--bg-secondary-dark);
+  border-color: var(--border-dark);
+}
+.problem-difficulty {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary-light);
+  margin-bottom: 1.5rem;
+}
+.dark .problem-difficulty { color: var(--text-secondary-dark); }
+.problem-example {
+  margin-top: 1.5rem;
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 1rem;
+}
+.dark .problem-example {
+  background-color: var(--bg-dark);
+  border-color: var(--border-dark);
+}
+.problem-example pre {
+  white-space: pre-wrap;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+}
+
+.editor-panel {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-secondary-light);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.dark .editor-panel {
+  background-color: var(--bg-secondary-dark);
+  border-color: var(--border-dark);
+}
+.editor-header, .output-header {
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border-bottom: 1px solid var(--border-light);
+}
+.dark .editor-header, .dark .output-header {
+  border-bottom-color: var(--border-dark);
+}
+.code-editor {
+  flex-grow: 1;
+  border: none;
+  padding: 1rem;
+  resize: none;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  font-size: 0.95rem;
+  background-color: var(--bg-light);
+  color: var(--text-primary-light);
+}
+.dark .code-editor {
+  background-color: var(--bg-dark);
+  color: var(--text-primary-dark);
+}
+.code-editor:focus {
+  outline: none;
+}
+.editor-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border-light);
+}
+.dark .editor-footer {
+  border-top-color: var(--border-dark);
+}
+
+.output-panel {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-secondary-light);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.dark .output-panel {
+  background-color: var(--bg-secondary-dark);
+  border-color: var(--border-dark);
+}
+.output-console {
+  flex-grow: 1;
+  padding: 1rem;
+  margin: 0;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-size: 0.9rem;
+}
